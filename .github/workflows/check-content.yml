@@ -22,7 +22,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Verificar contenido
         id: check
         continue-on-error: true
@@ -39,13 +39,30 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+      # Solo informa: si la API de GitHub falla (un 504 suyo, 29-nov), se reintenta y, si sigue fallando, se avisa en el
+      # registro sin dar el chequeo por fallido (y sin mandar el correo de «All jobs have failed»).
       - name: Abrir/actualizar issue si hay bajas
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh_retry() {
+            for wait in 0 30 90; do
+              sleep "$wait"
+              if "$@"; then return 0; fi
+              echo "::warning::gh $* ha fallado; se reintenta"
+            done
+            echo "::warning::No se pudo actualizar la issue (la API de GitHub no contesta); el informe está en reports/health.json"
+            exit 0
+          }
           TITLE="⚠️ Enlaces caídos en el demo"
           CAIDOS=$(python3 -c "import json;print(len(json.load(open('reports/health.json'))['caidos']))")
-          EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          EXISTING=""
+          for wait in 0 30 90; do
+            sleep "$wait"
+            if EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty'); then break; fi
+            if [ "$wait" = 90 ]; then echo "::warning::La API de GitHub no contesta; la issue no se actualiza hoy"; exit 0; fi
+          done
           if [ "$CAIDOS" -gt 0 ]; then
             BODY_FILE=$(mktemp)
             {
@@ -58,12 +75,12 @@ jobs:
               echo "_Nota: fallos de streams live desde runners de EE.UU. pueden ser geo-bloqueo (p.ej. RTVE), no muerte real. Informe completo en reports/health.json._"
             } > "$BODY_FILE"
             if [ -n "$EXISTING" ]; then
-              gh issue edit "$EXISTING" --body-file "$BODY_FILE"
+              gh_retry gh issue edit "$EXISTING" --body-file "$BODY_FILE"
             else
-              gh issue create --title "$TITLE" --body-file "$BODY_FILE"
+              gh_retry gh issue create --title "$TITLE" --body-file "$BODY_FILE"
             fi
           else
             if [ -n "$EXISTING" ]; then
-              gh issue close "$EXISTING" --comment "Todo sano en el último chequeo ✅"
+              gh_retry gh issue close "$EXISTING" --comment "Todo sano en el último chequeo ✅"
             fi
           fi

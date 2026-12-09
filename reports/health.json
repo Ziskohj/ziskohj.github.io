@@ -1,11 +1,18 @@
 {
-  "generado": "2026-12-08 14:53 UTC",
+  "generado": "2026-12-09 17:18 UTC",
   "chequeado": {
     "live": 27,
     "vod_refs": 336
   },
   "auto_reparado": [],
   "caidos": [
+    {
+      "tipo": "live",
+      "id": 1011,
+      "nombre": "Red Bull TV",
+      "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+      "motivo": "HTTPError: HTTP Error 404: Not Found"
+    },
     {
       "tipo": "live",
       "id": 1023,

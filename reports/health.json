@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-11 20:04 UTC",
+  "generado": "2026-12-12 18:55 UTC",
   "chequeado": {
     "live": 27,
     "vod_refs": 336
@@ -11,6 +11,13 @@
       "id": 1011,
       "nombre": "Red Bull TV",
       "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+      "motivo": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "tipo": "live",
+      "id": 1015,
+      "nombre": "Canal Prueba HLS",
+      "url": "https://demo.unified-streaming.com/k8s/live/stable/live.isml/.m3u8",
       "motivo": "HTTPError: HTTP Error 404: Not Found"
     },
     {

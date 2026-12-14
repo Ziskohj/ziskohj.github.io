@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-13 18:22 UTC",
+  "generado": "2026-12-14 21:12 UTC",
   "chequeado": {
     "live": 27,
     "vod_refs": 336
@@ -15,17 +15,59 @@
     },
     {
       "tipo": "live",
-      "id": 1015,
-      "nombre": "Canal Prueba HLS",
-      "url": "https://demo.unified-streaming.com/k8s/live/stable/live.isml/.m3u8",
-      "motivo": "HTTPError: HTTP Error 404: Not Found"
-    },
-    {
-      "tipo": "live",
       "id": 1023,
       "nombre": "TV5Monde Info",
       "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(info)/index.m3u8",
       "motivo": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "tipo": "movie",
+      "id": 4,
+      "nombre": "El carnaval de las almas",
+      "url": "https://archive.org/download/CarnivalofSouls/CarnivalOfSouls.mp4",
+      "motivo": "item desaparecido"
+    },
+    {
+      "tipo": "movie",
+      "id": 13,
+      "nombre": "El moderno Sherlock Holmes",
+      "url": "https://archive.org/download/MyMovie_20190318/My%20Movie.mp4",
+      "motivo": "item desaparecido"
+    },
+    {
+      "tipo": "movie",
+      "id": 14,
+      "nombre": "Con las horas contadas",
+      "url": "https://archive.org/download/DOA1949_201710/DOA%20%281949%29.mp4",
+      "motivo": "item desaparecido"
+    },
+    {
+      "tipo": "movie",
+      "id": 27,
+      "nombre": "Adiós a las armas",
+      "url": "https://archive.org/download/afarewelltoarms1932garycooper/A%20Farewell%20to%20Arms%20%281932%29%20GARY%20COOPER.mp4",
+      "motivo": "item desaparecido"
+    },
+    {
+      "tipo": "episode",
+      "id": "10101",
+      "nombre": "Colonel March of Scotland Yard ep 10101",
+      "url": "https://archive.org/download/colonel-march-of-scotland-yard-s-/Colonel_March_of_Scotland_Yard_-_S01E01_-_The_Sorcerer.mp4",
+      "motivo": "item desaparecido"
+    },
+    {
+      "tipo": "episode",
+      "id": "10102",
+      "nombre": "Colonel March of Scotland Yard ep 10102",
+      "url": "https://archive.org/download/colonel-march-of-scotland-yard-s-/Colonel_March_of_Scotland_Yard_-_S01E02_-_Present_Tense.mp4",
+      "motivo": "item desaparecido"
+    },
+    {
+      "tipo": "episode",
+      "id": "10103",
+      "nombre": "Colonel March of Scotland Yard ep 10103",
+      "url": "https://archive.org/download/colonel-march-of-scotland-yard-s-/Colonel_March_of_Scotland_Yard_-_S01E03_-_At_Night_All_Cats_Are_Grey.mp4",
+      "motivo": "item desaparecido"
     }
   ],
   "nota": "Streams live que fallan desde runners de EE.UU. pueden ser geo-bloqueo (p.ej. RTVE), no muerte real."
